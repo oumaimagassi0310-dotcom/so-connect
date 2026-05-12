@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>Patient</title>
+
+    <link rel="stylesheet" href="/css/patient.css">
+</head>
+
+<body>
+
+    <!-- message de bienvenue -->
+    <h2 id="welcome"></h2>
+
+    <!-- titre -->
+    <h2>Liste des médecins</h2>
+
+    <!-- liste dynamique -->
+    <ul id="listeMedecins"></ul>
+
+    <!-- JS -->
+    <script src="/js/auth.js"></script>
+
+    <script>
+        // afficher le nom
+        const username = localStorage.getItem("username");
+        document.getElementById("welcome").innerText = "Bienvenue " + username;
+
+        // fausse liste
+        const medecins = [
+            { nom: "Dr Smith", specialite: "Cardiologue" },
+            { nom: "Dr Ali", specialite: "Généraliste" }
+        ];
+
+        const liste = document.getElementById("listeMedecins");
+
+        medecins.forEach(m => {
+            const li = document.createElement("li");
+
+            li.innerHTML = `
+                ${m.nom} - ${m.specialite}
+                <button onclick="choisirMedecin('${m.nom}')">Consulter</button>
+            `;
+
+            liste.appendChild(li);
+        });
+
+        // choisir médecin
+        function choisirMedecin(nom) {
+            localStorage.setItem("medecin", nom);
+            window.location.href = "/pages/consultation.html";
+        }
+    </script>
+
+</body>
+</html>

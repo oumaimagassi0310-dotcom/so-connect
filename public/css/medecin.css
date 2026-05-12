@@ -1,0 +1,22 @@
+body {
+    background-color: #f0fff4;
+}
+
+#welcome {
+    text-align: center;
+    color: #1e8449;
+}
+
+/* style médecin */
+li {
+    border-left: 5px solid #27ae60;
+}
+
+/* bouton */
+button {
+    background-color: #16a085;
+}
+
+button:hover {
+    background-color: #138d75;
+}

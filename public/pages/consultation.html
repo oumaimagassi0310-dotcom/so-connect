@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <title>Consultation</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <h2>Consultation</h2>
+
+    <!-- infos -->
+    <p id="infos"></p>
+
+    <!-- vidéo (pour plus tard) -->
+    <h3>Vidéo</h3>
+    <video id="localVideo" autoplay></video>
+    <video id="remoteVideo" autoplay></video>
+
+    <!-- capteur -->
+    <h3>Capteur (fréquence cardiaque)</h3>
+    <p id="sensorValue">--</p>
+
+    <!-- FHIR -->
+    <h3>Données FHIR</h3>
+    <pre id="fhirData"></pre>
+
+
+    <!-- JS -->
+    <script src="/js/sensor-ui.js"></script>
+    <script src="/js/fhir-display.js"></script>
+
+    <script>
+        // afficher patient + médecin
+        const username = localStorage.getItem("username");
+        const medecin = localStorage.getItem("medecin");
+
+        document.getElementById("infos").innerText =
+            "Patient: " + username + " | Médecin: " + medecin;
+    </script>
+
+</body>
+</html>
